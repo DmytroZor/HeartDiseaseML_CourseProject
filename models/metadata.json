@@ -1,0 +1,89 @@
+{
+  "model": "LR",
+  "threshold": -1.5,
+  "method": "decision_function",
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "data_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data",
+  "params": {
+    "model__C": 1,
+    "model__class_weight": "balanced"
+  },
+  "cv": {
+    "model": "LR",
+    "threshold": -1.5,
+    "accuracy": 0.7314625850340136,
+    "precision": 0.6410325537839768,
+    "recall": 0.9458498023715414,
+    "f1": 0.7638853729224582,
+    "roc_auc": 0.9024779568257829,
+    "f2": 0.8634510281319914,
+    "specificity": 0.5492877492877493,
+    "accuracy_sd": 0.02447332980545136,
+    "precision_sd": 0.022721166136379208,
+    "recall_sd": 0.020566657297624844,
+    "f1_sd": 0.016738738747322488,
+    "roc_auc_sd": 0.016551023412343543,
+    "f2_sd": 0.015209171147000343,
+    "specificity_sd": 0.052961959135878145
+  },
+  "test": {
+    "model": "LR",
+    "threshold": -1.5,
+    "accuracy": 0.7868852459016393,
+    "precision": 0.6829268292682927,
+    "recall": 1.0,
+    "f1": 0.8115942028985508,
+    "roc_auc": 0.9664502164502166,
+    "f2": 0.9150326797385621,
+    "specificity": 0.6060606060606061,
+    "TN": 20,
+    "FP": 13,
+    "FN": 0,
+    "TP": 28
+  },
+  "numeric_train_ranges": {
+    "age": [
+      29.0,
+      77.0
+    ],
+    "trestbps": [
+      94.0,
+      200.0
+    ],
+    "chol": [
+      126.0,
+      564.0
+    ],
+    "thalach": [
+      71.0,
+      202.0
+    ],
+    "oldpeak": [
+      0.0,
+      6.2
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+test_absent_model (test_predictor.PredictorTests.test_absent_model) ... ok
+test_age (test_predictor.PredictorTests.test_age) ... ok
+test_fractional_age (test_predictor.PredictorTests.test_fractional_age) ... ok
+test_invalid_category (test_predictor.PredictorTests.test_invalid_category) ... ok
+test_missing_feature (test_predictor.PredictorTests.test_missing_feature) ... ok
+test_missing_value (test_predictor.PredictorTests.test_missing_value) ... ok
+test_nan (test_predictor.PredictorTests.test_nan) ... ok
+test_order (test_predictor.PredictorTests.test_order) ... ok
+test_predictions_both_classes (test_predictor.PredictorTests.test_predictions_both_classes) ... ok
+test_repeat (test_predictor.PredictorTests.test_repeat) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.146s
+
+OK

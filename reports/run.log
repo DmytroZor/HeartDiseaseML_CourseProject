@@ -1,0 +1,92 @@
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+/mnt/data/HeartDiseaseML/research.py:78: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIG/f'{name}.png', dpi=180,bbox_inches='tight'); plt.show(); plt.close(fig)
+Розмір: (303, 14) 
+SHA-256: a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8
+ age  sex  cp  trestbps  chol  fbs  restecg  thalach  exang  oldpeak  slope  ca  thal  num
+63.0  1.0 1.0     145.0 233.0  1.0      2.0    150.0    0.0      2.3    3.0 0.0   6.0  0.0
+67.0  1.0 4.0     160.0 286.0  0.0      2.0    108.0    1.0      1.5    2.0 3.0   3.0  2.0
+67.0  1.0 4.0     120.0 229.0  0.0      2.0    129.0    1.0      2.6    2.0 2.0   7.0  1.0
+37.0  1.0 3.0     130.0 250.0  0.0      0.0    187.0    0.0      3.5    3.0 0.0   3.0  0.0
+41.0  0.0 2.0     130.0 204.0  0.0      2.0    172.0    0.0      1.4    1.0 0.0   3.0  0.0
+age         0
+sex         0
+cp          0
+trestbps    0
+chol        0
+fbs         0
+restecg     0
+thalach     0
+exang       0
+oldpeak     0
+slope       0
+ca          4
+thal        2
+num         0
+num
+0.0    164
+1.0     55
+2.0     36
+3.0     35
+4.0     13
+Name: count, dtype: int64
+Розподіл класів:
+        Усі  Train  Test
+target                  
+0       164    131    33
+1       139    111    28
+          count    mean    std    min    25%    50%    75%    max
+age       303.0   54.44   9.04   29.0   48.0   56.0   61.0   77.0
+trestbps  303.0  131.69  17.60   94.0  120.0  130.0  140.0  200.0
+chol      303.0  246.69  51.78  126.0  211.0  241.0  275.0  564.0
+thalach   303.0  149.61  22.88   71.0  133.5  153.0  166.0  202.0
+oldpeak   303.0    1.04   1.16    0.0    0.0    0.8    1.6    6.2
+           lower   upper  count
+age        28.50   80.50      0
+trestbps   90.00  170.00      6
+chol      113.38  376.38      5
+thalach    87.25  213.25      1
+oldpeak    -2.40    4.00      4
+Кількість ознак після перетворення: 28
+         model  scaled  accuracy  recall     f1     f2  specificity  roc_auc
+Dummy majority   False    0.5413  0.0000 0.0000 0.0000       1.0000   0.5000
+Dummy positive   False    0.4587  1.0000 0.6289 0.8090       0.0000   0.5000
+            LR   False    0.8471  0.7834 0.8245 0.7988       0.9003   0.9001
+            LR    True    0.8471  0.7834 0.8245 0.7988       0.9003   0.9025
+           SVM   False    0.6200  0.3700 0.4647 0.4017       0.8308   0.7029
+           SVM    True    0.8139  0.7648 0.7893 0.7731       0.8541   0.8884
+            RF   False    0.8181  0.7826 0.7948 0.7864       0.8467   0.8967
+model                                                                            params       f2  specificity  roc_auc
+   LR                                {"model__C": 1, "model__class_weight": "balanced"} 0.819545     0.892593 0.902478
+  SVM         {"model__C": 10, "model__class_weight": "balanced", "model__gamma": 0.01} 0.800882     0.877208 0.901336
+   RF {"model__max_depth": 8, "model__min_samples_leaf": 1, "model__n_estimators": 100} 0.791100     0.823932 0.892548
+Вибрано до тестування: LR
+model  threshold     f2  recall  specificity  roc_auc
+   LR      -1.50 0.8635  0.9458       0.5493   0.9025
+  SVM      -0.75 0.8487  0.9099       0.6177   0.9013
+   RF       0.25 0.8370  0.9091       0.5632   0.8925
+         model  threshold  accuracy  precision  recall     f1  roc_auc     f2  specificity  TN  FP  FN  TP
+            LR      -1.50    0.7869     0.6829  1.0000 0.8116   0.9665 0.9150       0.6061  20  13   0  28
+           SVM      -0.75    0.8033     0.7105  0.9643 0.8182   0.9535 0.9000       0.6667  22  11   1  27
+            RF       0.25    0.7869     0.6829  1.0000 0.8116   0.9372 0.9150       0.6061  20  13   0  28
+Dummy majority       0.50    0.5410     0.0000  0.0000 0.0000   0.5000 0.0000       1.0000  33   0  28   0
+Dummy positive       0.50    0.4590     0.4590  1.0000 0.6292   0.5000 0.8092       0.0000   0  33   0  28
+Перевірку збереження пройдено. Версії: {'python': '3.13.5', 'scikit-learn': '1.8.0', 'numpy': '2.3.5', 'pandas': '2.2.3', 'scipy': '1.17.0', 'joblib': '1.5.3'}
+Модель: LR Поріг: -1.5
