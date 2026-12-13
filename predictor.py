@@ -1,4 +1,5 @@
-"""Завантаження навченої моделі та класифікація одного запису."""
+"""Model loading, input validation and single-record prediction."""
+
 from pathlib import Path
 import json
 import math
@@ -29,7 +30,7 @@ NAMES={'LR':'Логістична регресія','SVM':'Метод опорн
 
 def validate(values, ranges=None):
     if set(values) != set(FEATURES):
-        raise ValueError('Потрібно передати всі 13 ознак без додаткових полів.')
+        raise ValueError('Потрібні рівно 13 визначених ознак.')
     clean={}
     for key in FEATURES:
         try: value=float(values[key])

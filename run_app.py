@@ -1,4 +1,5 @@
-"""Файл для кнопки Run у PyCharm."""
+"""Local Streamlit launcher."""
+
 from pathlib import Path
 import subprocess
 import sys

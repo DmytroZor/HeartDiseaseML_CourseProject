@@ -1,4 +1,5 @@
-"""Вебзастосунок. Запуск: python -m streamlit run app.py"""
+"""Streamlit interface for heart disease classification."""
+
 import streamlit as st
 from predictor import load_model, predict, NUMERIC, CATEGORIES, NAMES
 
@@ -18,7 +19,7 @@ except (OSError, ValueError, RuntimeError) as exc:
     st.stop()
 
 st.subheader('Вхідні клінічні показники')
-st.caption('Введіть значення з результатів обстежень. Межі числових полів відповідають тренувальній вибірці; вони не є медичними нормами.')
+st.caption('Межі числових полів відповідають тренувальній вибірці й не є медичними нормами.')
 values={}
 with st.form('patient',clear_on_submit=False):
     col1,col2=st.columns(2)
@@ -34,7 +35,7 @@ with st.form('patient',clear_on_submit=False):
     col1,col2=st.columns(2)
     for i,(key,(label,options)) in enumerate(CATEGORIES.items()):
         with (col1 if i%2==0 else col2):
-            values[key]=st.selectbox(label,list(options),format_func=lambda v, opts=options: opts[v],index=None,placeholder='Оберіть значення',key=key)
+            values[key]=st.selectbox(label,list(options),format_func=lambda v, opts=options: opts[v],index=None,placeholder='Значення не вибрано',key=key)
     submitted=st.form_submit_button('Виконати класифікацію',type='primary',use_container_width=True)
 if submitted:
     try:

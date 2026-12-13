@@ -1,4 +1,5 @@
-# %% Імпорт бібліотек та параметри експерименту
+"""Training and evaluation of three classifiers on UCI Cleveland."""
+
 from pathlib import Path
 import hashlib, json, platform, urllib.request
 import numpy as np
@@ -32,7 +33,6 @@ CAT = [c for c in FEATURES if c not in NUM]
 CODES = {'sex':[0,1], 'cp':[1,2,3,4], 'fbs':[0,1], 'restecg':[0,1,2], 'exang':[0,1], 'slope':[1,2,3], 'ca':[0,1,2,3], 'thal':[3,6,7]}
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'figure.dpi':110})
 sns.set_theme(style='whitegrid', font='DejaVu Sans')
-# %% Завантаження та перевірка схеми
 if not DATA.exists():
     urllib.request.urlretrieve(URL, DATA)
 df = pd.read_csv(DATA, header=None, names=FEATURES+['num'], na_values='?', dtype=float)
@@ -47,7 +47,6 @@ print('Розмір:', df.shape, '\nSHA-256:', sha256)
 print(df.head().to_string(index=False))
 print(df.isna().sum().to_string())
 print(df['num'].value_counts().sort_index())
-# %% Цільова змінна та незалежна тестова вибірка
 X = df[FEATURES].copy()
 y = (df['num'] > 0).astype(int).rename('target')
 X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=.2,stratify=y,random_state=SEED)
@@ -60,8 +59,6 @@ for tr,va in folds: assert not set(tr)&set(va)
 print('Розподіл класів:')
 print(pd.DataFrame({'Усі':y.value_counts(),'Train':y_train.value_counts(),'Test':y_test.value_counts()}).sort_index())
 pd.DataFrame({'row_id':X.index,'split':np.where(X.index.isin(X_train.index),'train','test')}).to_csv(REPORT/'split.csv',index=False)
-# %% Дослідницький аналіз даних
-# Опис усієї вибірки: контроль якості. Аналіз зв'язків і викидів — тільки train.
 eda = X_train.assign(target=y_train)
 stats_all = df[NUM].describe().T
 stats_train = X_train[NUM].describe().T
@@ -90,7 +87,6 @@ for c,ax in zip(CAT,axes.flat): sns.countplot(data=eda,x=c,hue='target',ax=ax); 
 save_plot(fig,'05_categories')
 corr=eda[NUM+['target']].corr(); corr.to_csv(REPORT/'correlation_train.csv')
 fig,ax=plt.subplots(figsize=(6.6,5)); sns.heatmap(corr,annot=True,fmt='.2f',vmin=-1,vmax=1,cmap='vlag',ax=ax); save_plot(fig,'06_correlation')
-# %% Попередня обробка: усі fit усередині Pipeline
 
 def make_preprocessor(scale=True):
     numeric_steps=[('imputer',SimpleImputer(strategy='median'))]
@@ -107,7 +103,6 @@ assert np.isfinite(transformed).all() and transformed.shape[0]==242
 assert np.allclose(transformed[:,:len(NUM)].mean(axis=0),0,atol=1e-10)
 assert np.allclose(transformed[:,:len(NUM)].std(axis=0),1,atol=1e-10)
 print('Кількість ознак після перетворення:',transformed.shape[1])
-# %% Метрики, початкові моделі та експеримент масштабування
 
 def specificity(y_true,y_pred):
     tn,fp,fn,tp=confusion_matrix(y_true,y_pred,labels=[0,1]).ravel()
@@ -136,9 +131,6 @@ for name,est,scale in [('Dummy majority',DummyClassifier(strategy='most_frequent
     base_rows.append({'model':name,'scaled':scale,**{k:float(np.mean(res['test_'+k])) for k in scoring},**{k+'_sd':float(np.std(res['test_'+k],ddof=1)) for k in scoring}})
 baseline=pd.DataFrame(base_rows); baseline.to_csv(REPORT/'baseline_cv.csv',index=False)
 print(baseline[['model','scaled','accuracy','recall','f1','f2','specificity','roc_auc']].round(4).to_string(index=False))
-# %% Підбір гіперпараметрів на тренувальних даних
-# Правило зафіксоване до оцінки test: середній F2, specificity >=0.50, AUC >0.50;
-# за рівності — specificity, ROC-AUC, порядок конфігурації. 0.50 — навчальний захист від тривіального класифікатора.
 grids={'LR':{'model__C':[.01,.1,1,10],'model__class_weight':[None,'balanced']},
        'SVM':{'model__C':[.1,1,10],'model__gamma':['scale',.01,.1],'model__class_weight':[None,'balanced']},
        'RF':{'model__n_estimators':[100,200],'model__max_depth':[None,4,8],'model__min_samples_leaf':[1,3,5]}}
@@ -157,8 +149,6 @@ for name,est in base.items():
     pd.DataFrame(r).to_csv(REPORT/f'grid_{name}.csv',index=False)
 grid_table=pd.DataFrame(grid_rows); grid_table.to_csv(REPORT/'grid_best.csv',index=False)
 print(grid_table[['model','params','f2','specificity','roc_auc']].to_string(index=False))
-# %% Оптимізація порогу за out-of-fold оцінками
-# Оцінки CV після підбору параметрів мають оптимістичне зміщення. Незалежна оцінка — test.
 threshold_rows=[]; cv_rows=[]; selected={}; scores_oof={}
 for name,gs in searches.items():
     estimator=gs.best_estimator_
@@ -190,7 +180,6 @@ for name,ax in zip(base,axes):
     for key in ['recall','specificity','f2']: ax.plot(sub.threshold,sub[key],marker='o',label=key)
     ax.axvline(selected[name]['threshold'],linestyle='--',color='gray'); ax.set(title=name,xlabel='Поріг',ylim=(0,1.05)); ax.legend(fontsize=8)
 save_plot(fig,'07_thresholds')
-# %% Фінальне оцінювання: відкладена тестова вибірка
 
 def score_model(bundle, X):
     raw=getattr(bundle['pipeline'],bundle['method'])(X)
@@ -217,7 +206,6 @@ for name,ax in zip(base,axes):
     cm=confusion_matrix(y_test,predictions[name],labels=[0,1]); sns.heatmap(cm,annot=True,fmt='d',cmap='Blues',cbar=False,ax=ax); ax.set(title=name,xlabel='Прогноз',ylabel='Фактичний клас')
 save_plot(fig,'09_confusion')
 fig,ax=plt.subplots(figsize=(10,4)); test_table.iloc[:3].set_index('model')[list(scoring)].T.plot.bar(ax=ax,rot=0); ax.set(ylim=(0,1.05),ylabel='Значення метрики'); ax.legend(); save_plot(fig,'10_metrics')
-# %% Збереження моделі та контроль прогнозів
 bundle=selected[winner]
 versions={'python':platform.python_version(),'scikit-learn':sklearn.__version__,'numpy':np.__version__,'pandas':pd.__version__,'scipy':scipy.__version__,'joblib':joblib.__version__}
 meta={'model':winner,'threshold':bundle['threshold'],'method':bundle['method'],'features':FEATURES,'versions':versions,'sha256':sha256,'data_url':URL,'params':searches[winner].best_params_,'cv':bundle['cv'],'test':test_table.loc[test_table.model==winner].iloc[0].to_dict(),'numeric_train_ranges':{c:[float(X_train[c].min()),float(X_train[c].max())] for c in NUM}}
@@ -229,7 +217,6 @@ for name in base:
     pred=predictions[name].to_numpy(); row=test_table.loc[test_table.model==name].iloc[0]
     tn,fp,fn,tp=confusion_matrix(y_test,pred,labels=[0,1]).ravel()
     assert [tn,fp,fn,tp]==[row[k] for k in ['TN','FP','FN','TP']]
-# Демонстраційні записи з відкладеної вибірки, обрані за прогнозованим класом.
 examples=[]
 for cls in [0,1]:
     ids=np.flatnonzero((predictions[winner].to_numpy()==cls)&X_test.notna().all(axis=1).to_numpy())

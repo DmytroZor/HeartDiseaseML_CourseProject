@@ -1,17 +1,31 @@
-# Порівняльний аналіз моделей машинного навчання — UCI Cleveland
+# Heart Disease Classification
 
-## Запуск застосунку в PyCharm (Windows)
-1. Розпакуйте архів. Відкрийте папку HeartDiseaseML як проєкт PyCharm.
-2. Створіть virtualenv на Python 3.12 або 3.13. У терміналі: `python -m pip install -r requirements.txt`.
-3. Відкрийте `run_app.py` і натисніть Run або виконайте `python -m streamlit run app.py`.
-4. У браузері відкриється локальний застосунок (типово http://localhost:8501). Усі 13 полів повинні бути заповнені. Модель і метадані вже є в `models/`; повторне навчання для застосунку не потрібне.
-5. `models/examples.json` містить два демонстраційні записи з фактичними очікуваними класами моделі. Не вводьте вигадані клінічні показники як реальні медичні дані.
+Comparison of logistic regression, support vector machines and random forests on the [UCI Cleveland dataset](data/README.md).
 
-## Google Colab
-Відкрийте `research.ipynb` у Google Colab через File → Upload notebook. Перша клітинка перевіряє версії та встановлює потрібні залежності за необхідності; якщо Colab попросить перезапустити середовище, виконайте це й запустіть Run all. Датасет вбудований як резервна копія, також перевіряється офіційне джерело. Наприкінці створюється `colab_results.zip` з моделлю та звітами. Для локального застосунку можна замінити всю папку models результатом Colab (версії мають збігатися).
+## Run
 
-## Локальне дослідження та перевірка
-З кореня проєкту: `python research.py`. Графіки, CSV та метадані зберігаються в `reports/`, `models/`. Тести: `python -m unittest discover -s tests -v`. `reports/run.log` і `reports/tests.log` містять результати фактичних запусків. 
+Python 3.12 or 3.13. Commands run from the project root.
 
-## Обмеження
-Навчальний прототип, не засіб самодіагностики. Валідація моделі виконана на відкладеній підвибірці UCI, зовнішньої клінічної валідації немає. Візуальний запуск Streamlit у середовищі підготовки був недоступний (відсутній пакет і мережа); ядро прогнозування протестоване, вихідний код застосунку перевірений на синтаксис. Дотримуйтеся вимог кафедри до декларування використання ШІ. Зміст джерел та перевірок — у робочому журналі поза пояснювальною запискою.
+~~~sh
+python -m pip install -r requirements.txt
+python run_app.py
+~~~
+
+Streamlit runs at http://localhost:8501 by default. The app uses the trained model in `models/` and requires all 13 features. Sample inputs are in `models/examples.json`.
+
+## Training and tests
+
+Training replaces model files in `models/` and writes results to `reports/`.
+
+~~~sh
+python research.py
+python -m unittest discover -s tests -v
+~~~
+
+Google Colab — `research.ipynb` → Runtime → Run all → `colab_results.zip`.
+
+## Warning
+
+Educational prototype only. Unsuitable for self-diagnosis. Evaluation used a held-out UCI Cleveland subset. No external clinical validation was performed.
+
+Навчальний прототип. Непридатний для самодіагностики. Модель оцінено на відкладеній підвибірці UCI Cleveland. Зовнішню клінічну валідацію не проведено.
